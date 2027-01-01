@@ -1,0 +1,55 @@
+{
+  "description": "Eval prompts for comparing outputs with and without the skill. Run each prompt in a fresh session, once without the skill and once with it. Save the final answer only. See evals/README.md.",
+  "prompts": [
+    {
+      "id": "code-ingest",
+      "domain": "code",
+      "prompt": "Write a Python function that reads a folder of daily sensor CSV files and returns one row per sensor with the max and min reading for the week. Some files have a blank reading column and some have a sensor id with a trailing space."
+    },
+    {
+      "id": "code-retry",
+      "domain": "code",
+      "prompt": "Our nightly job posts invoices to an accounting API and sometimes gets a 429. Add retry handling to this function: def post_invoice(client, invoice): return client.post('/invoices', json=invoice). Keep it to the standard library."
+    },
+    {
+      "id": "data-churn",
+      "domain": "data",
+      "prompt": "We ran a two-week trial of a meal kit in one neighbourhood. 340 people signed up, 118 placed a second order. Write a short summary for the founder who has to decide whether to expand to the next neighbourhood."
+    },
+    {
+      "id": "research-question",
+      "domain": "research",
+      "prompt": "A clinic wants to know whether text message reminders cut missed appointments in a district hospital. Turn this into a research question we can actually answer in three months with the clinic's own booking data, and name the main threat to validity."
+    },
+    {
+      "id": "plan-move",
+      "domain": "plan",
+      "prompt": "A six-person shop is moving its orders from a shared spreadsheet to an inventory app in five weeks. Write the rollout plan for the owner. They cannot close for a day."
+    },
+    {
+      "id": "comms-apology",
+      "domain": "comms",
+      "prompt": "Write a short email to a customer whose order of 12 ceramic mugs arrived with three broken. We are sending replacements by Thursday and want to keep the customer."
+    },
+    {
+      "id": "product-name",
+      "domain": "product",
+      "prompt": "Suggest a name and a one-line description for a tool that helps small bakeries plan their next day's production from yesterday's sales."
+    },
+    {
+      "id": "learn-explain",
+      "domain": "learn",
+      "prompt": "Explain compound interest to a 14-year-old who just got their first phone savings account and thinks interest means the bank is giving them a gift."
+    },
+    {
+      "id": "ops-runbook",
+      "domain": "ops",
+      "prompt": "Write a short runbook for the on-call engineer who needs to rotate the database password for our reporting service without downtime."
+    },
+    {
+      "id": "general-thin",
+      "domain": "any",
+      "prompt": "I have a meeting with my team on Monday about why our weekly status meeting keeps running long. Help me prepare."
+    }
+  ]
+}

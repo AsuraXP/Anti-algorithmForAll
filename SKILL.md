@@ -78,7 +78,7 @@ These are the marks of default AI text. Do not use them:
 - A question to the reader that only builds hype.
 - Mirrored pairs and slogans built from two matching halves.
 - Items that come in threes by habit: three adjectives, three examples, three wishes.
-- Set phrases that fit any product or any person, and big claims with nothing behind them: "in conclusion", "delve", "leverage", "seamless", "game-changer", "in today's fast-paced world".
+- Set phrases that fit any product or any person, and big claims with nothing behind them: "in conclusion", "delve", "leverage", "seamless", "game-changer", "in today's fast-paced world", "I hope this email finds you well", "we value your business".
 - Feelings named outright where a detail could show them.
 - A last line that sums up, lifts the mood or ties a bow on the text.
 - Long, even sentences with the same rhythm from start to end.

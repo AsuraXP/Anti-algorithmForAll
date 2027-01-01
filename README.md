@@ -43,7 +43,9 @@ As a Claude Code plugin:
 | `scripts/seed.py` | Rolls a starting point from outside the model's own taste. Kinds: `visual`, `text`, `idea`, `code`, `business`, `learning`, `content`, `data`, and `any`, which is task-neutral and works for any kind of work. |
 | `scripts/moves.py` | Lists and records the main moves of recent answers, so escapes do not repeat. |
 | `scripts/history.py` | Shared JSONL history used by the two scripts above. Capped at 300 entries, with file locking. |
-| `scripts/check_generic.py` | Flags common AI marks in a text or code file: stock phrases, habitual three-item lists, generic names, stubs. |
+| `scripts/check_generic.py` | Counts common AI marks in a text or code file: stock phrases, emoji bullets, closing offers, generic names, stubs. Reports three-item lists and the "not X, it's Y" frame as weak signals only. |
+| `scripts/compare_runs.py` | Compares outputs with and without the skill, by surface marks, or writes a blind set for human review. |
+| `evals/` | Ten prompts across domains, and the protocol for running them with and without the skill. |
 | `scripts/rough.py` | Visual only. Makes SVG geometry look drawn by hand. |
 | `scripts/check.py` | Visual only. Renders an SVG and checks text, contrast and layout. |
 | `examples/` | Illustrative before-and-after cases for several domains. |
@@ -60,6 +62,7 @@ python3 scripts/seed.py visual --only color --keep "method=woodcut"
 python3 scripts/moves.py
 python3 scripts/moves.py add "plan: run the new app beside the whiteboard for one week"
 python3 scripts/check_generic.py answer.md
+python3 scripts/compare_runs.py runs/without runs/with
 python3 scripts/rough.py poster.svg poster_rough.svg
 python3 scripts/check.py poster.svg
 ```
@@ -80,6 +83,8 @@ The history is stored at `~/.local/state/antialgorithm-for-all/history.jsonl`, o
 
 ## Testing
 
+The scripts are checked on known inputs. Whether the skill makes output less generic is a separate question, and it needs the runs described in `evals/README.md`. No such runs have been recorded yet.
+
 Checked in this repo. Every check below was run in the sandbox; none of them measures whether the output is less generic.
 
 - `seed.py` runs for every kind, including the task-neutral `any`, with `--only`, `--keep`, and error handling for unknown axes and bad values. Repeated values are avoided across recent seeds.
@@ -88,7 +93,7 @@ Checked in this repo. Every check below was run in the sandbox; none of them mea
 - `rough.py` produces a roughened SVG from a test poster.
 - The code in `examples/reconcile_orders.py` runs on a sample file and fails with a clear message on a bad one.
 
-Not yet checked: `check.py`'s render path. The sandbox used for development had numpy and Pillow but not a cairo library or `rsvg-convert`, so the rendering step failed with a clear message. Run `python3 scripts/check.py some.svg` on a machine with one of those tools before relying on it.
+Not yet checked: whether the skill changes output (see `evals/`), and `check.py`'s render path. The sandbox used for development had numpy and Pillow but not a cairo library or `rsvg-convert`, so the rendering step failed with a clear message. Run `python3 scripts/check.py some.svg` on a machine with one of those tools before relying on it.
 
 ## Credits and license
 
