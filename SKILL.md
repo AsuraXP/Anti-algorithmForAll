@@ -1,19 +1,19 @@
 ---
 name: antialgorithm-for-all
-description: 'Stops the safe, average, comfortable pick that AI reaches for first in ANY task, not only creative work. Use whenever the agent has an open choice: code architecture, naming, tests, debugging, data analysis, research questions, plans, decisions, product ideas, communication, teaching, operations, as well as ideas, names, stories, visual style, posters, UI, titles and copy. Not for choices the user already made, facts that have a single correct answer, or outputs whose form the user''s standing rules already fix. Also use when the user says "too generic", "boring", "typical AI", "too safe", "cliche", "average", "seen it before", "obvious", or "just the standard way".'
+description: 'Stops the safe, average, comfortable pick that AI reaches for first in any task. Use whenever the agent has an open choice in any kind of work, from code, data, research, plans and writing to product ideas, teaching, operations, names, stories and visual design. Not for choices the user already made, facts that have a single correct answer, or outputs whose form the user''s standing rules already fix. Also use when the user says "too generic", "boring", "typical AI", "too safe", "cliche", "average", "seen it before", "obvious", or "just the standard way".'
 ---
 
 # Anti-algorithmForAll
 
 The first answer that comes to mind is the average of all that was already made. It feels right because it is familiar, and that is the problem: the user has seen it a thousand times. This happens in code, plans, analyses, emails, research, products and lessons just as much as in posters and slogans. This skill makes you notice that pick and move away from it on purpose.
 
-The core mechanism is the same one used for creative work: name the default, move away from it using the facts of the case, and check the result. Here the same discipline applies to every kind of task, with domain playbooks and seeds that cover more than visual, text and idea work.
+The core mechanism is the same one used for creative work: name the default, move away from it using the facts of the case, and check the result. The same discipline applies to any kind of task. Domain playbooks cover common areas, and the general method covers the rest.
 
 ## What this skill does not override
 
 The user's standing rules, in CLAUDE.md, AGENTS.md or similar files and memory, always win over this skill, not only on language. If a rule fixes the shape, the wording, the stack, the palette, the format or the content of a piece, follow it and use this skill only for what is still open.
 
-Correctness, safety and the user's explicit instructions also win. Never make a choice worse, less accurate, less safe or harder to verify just to be different. When a domain has a well-established correct answer, give it; "non-default" is not a licence to be wrong. If the user asks for the plain, standard or expected version, give it. This skill is for choices left to you, not for overriding what the user asked for.
+Correctness, safety and the user's explicit instructions also win. Where a field has an established correct answer, a safety standard or a professional rule, that governs; this skill changes only the open choices inside it. Never make a choice worse, less accurate, less safe or harder to verify just to be different. When a domain has a well-established correct answer, give it; "non-default" is not a licence to be wrong. If the user asks for the plain, standard or expected version, give it. This skill is for choices left to you, not for overriding what the user asked for.
 
 ## Where to start
 
@@ -22,7 +22,7 @@ The answer must differ from one user to the next, and you cannot see what others
 1. If the request carries real context, such as a project, a codebase, a place, a person, a purpose, a dataset or a constraint, start from that. Read the project before choosing. The specifics are already there; they are just not the first thing you would have reached for.
 2. If the request is thin and the work is short, such as a name, a few slogans, a subject line or a small choice, do not stop at a question. Make the work from a seed or a stated guess, then ask one short question at the end that would make it fit better. The question asks for a fact about the case, not for leave to redo the work.
 3. If the request is thin and the work is long or costly, such as a full design, a system, a long text or a plan, ask the one short question first: who it is for, where it lives, what it is about or what cannot change.
-4. If the user wants the work now, or cannot answer, roll a seed: `python3 scripts/seed.py <kind>` (paths are relative to this skill's folder). On Windows, use `python` or `py` if `python3` is not found. Kinds are `visual`, `text`, `idea`, `code`, `business`, `learning`, `content`, `data` and `any` (`any` rolls an idea seed for cross-domain work). Use what it gives as the starting point. The script keeps recent seeds in `history.jsonl` and avoids their values, so seeds do not repeat across sessions; `--no-log` rolls without saving. You may roll one axis again once with `--only <axis>` if it truly fights the subject; pass the axes you keep with `--keep "axis=value"` so the new pick fits them.
+4. If the user wants the work now, or cannot answer, roll a seed: `python3 scripts/seed.py <kind>` (paths are relative to this skill's folder). On Windows, use `python` or `py` if `python3` is not found. Kinds are `visual`, `text`, `idea`, `code`, `business`, `learning`, `content`, `data` and `any`. `any` is task-neutral: use it when no other kind fits. Use what it gives as the starting point. The script keeps recent seeds in `history.jsonl` and avoids their values, so seeds do not repeat across sessions; `--no-log` rolls without saving. You may roll one axis again once with `--only <axis>` if it truly fights the subject; pass the axes you keep with `--keep "axis=value"` so the new pick fits them.
 
 Never pick the start point by thinking about what would be most interesting. That thought lands on the same place for all users.
 
@@ -53,8 +53,11 @@ Read the reference file for the kind of work before you start. Each one names th
 | Product and ideas: features, names, mechanics, offers, brands | `references/product.md` |
 | Learning and teaching: explanations, lessons, exercises, curricula | `references/learn.md` |
 | Operations and process: runbooks, workflows, checklists, automation | `references/ops.md` |
+| Any other task, or any task as a base method | `references/general.md` |
 
 When a task spans several, read the ones that matter to the open choices. Do not import a visual trick into a bug fix, or a code pattern into a letter.
+
+The table lists only the areas that have a playbook. Any task can be done with `references/general.md`, which needs no knowledge of the field, so this skill applies to every task, including ones no playbook names.
 
 ## Text
 

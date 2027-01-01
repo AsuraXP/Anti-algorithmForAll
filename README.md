@@ -2,7 +2,9 @@
 
 An agent skill that stops the safe, average answer an AI reaches for first, in any kind of task.
 
-The original [antialgorithm](https://github.com/mankidev/antialgorithm) does this for creative work: names, stories, posters, interfaces, slogans. Its core idea is that the first answer that comes to mind is the average of everything already made. This repo keeps that mechanism and applies it to all tasks: code, data, research, plans, communication, product and ideas, teaching, operations, and visual work.
+The method does not depend on knowing the field. The playbooks cover common areas; `references/general.md` covers everything else.
+
+The original [antialgorithm](https://github.com/mankidev/antialgorithm) does this for creative work: names, stories, posters, interfaces, slogans. Its core idea is that the first answer that comes to mind is the average of everything already made. This repo keeps that mechanism and applies it to any task. It ships playbooks for code, data, research, plans, communication, product and ideas, teaching, operations and visual work, plus a general method for everything else.
 
 ## What the skill makes an agent do
 
@@ -36,8 +38,9 @@ As a Claude Code plugin:
 | Path | What it is |
 | --- | --- |
 | `SKILL.md` | The skill itself. Loaded on any task that has an open choice. |
-| `references/` | One playbook per domain: `code`, `data`, `research`, `plan`, `comms`, `product`, `learn`, `ops`, and `visuals` for visual work. |
-| `scripts/seed.py` | Rolls a starting point from outside the model's own taste. Kinds: `visual`, `text`, `idea`, `code`, `business`, `learning`, `content`, `data`, `any`. |
+| `references/general.md` | The method for any task, with no knowledge of the field required. Used everywhere; it is the fallback for tasks that no playbook names. |
+| `references/` | Playbooks for common areas: `code`, `data`, `research`, `plan`, `comms`, `product`, `learn`, `ops`, and `visuals` for visual work. |
+| `scripts/seed.py` | Rolls a starting point from outside the model's own taste. Kinds: `visual`, `text`, `idea`, `code`, `business`, `learning`, `content`, `data`, and `any`, which is task-neutral and works for any kind of work. |
 | `scripts/moves.py` | Lists and records the main moves of recent answers, so escapes do not repeat. |
 | `scripts/history.py` | Shared JSONL history used by the two scripts above. Capped at 300 entries, with file locking. |
 | `scripts/check_generic.py` | Flags common AI marks in a text or code file: stock phrases, habitual three-item lists, generic names, stubs. |
@@ -50,6 +53,7 @@ As a Claude Code plugin:
 Run from the skill folder. On Windows, use `python` or `py` if `python3` is not found.
 
 ```
+python3 scripts/seed.py any
 python3 scripts/seed.py code
 python3 scripts/seed.py data --no-log
 python3 scripts/seed.py visual --only color --keep "method=woodcut"
@@ -76,9 +80,9 @@ The history is stored at `~/.local/state/antialgorithm-for-all/history.jsonl`, o
 
 ## Testing
 
-Checked in this repo:
+Checked in this repo. Every check below was run in the sandbox; none of them measures whether the output is less generic.
 
-- `seed.py` runs for every kind, with `--only`, `--keep`, and error handling for unknown axes and bad values.
+- `seed.py` runs for every kind, including the task-neutral `any`, with `--only`, `--keep`, and error handling for unknown axes and bad values. Repeated values are avoided across recent seeds.
 - `moves.py` adds and lists moves; bad input exits with a message.
 - `check_generic.py` flags stock phrases and generic names in a text and in a code file, and redirects SVG files to `check.py`.
 - `rough.py` produces a roughened SVG from a test poster.

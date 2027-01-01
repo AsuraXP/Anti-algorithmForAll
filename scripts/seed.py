@@ -199,6 +199,27 @@ DATA = {
     "pressure": IDEA["pressure"],
 }
 
+UNIVERSAL = {
+    "angle": [
+        "start from the person who will use it on a bad day", "start from what breaks first",
+        "start from the smallest case that proves it", "start from the rule that cannot change",
+        "start from what people already do instead", "start from the result and work back",
+        "start from the objection someone will raise", "start from the question nobody asked",
+    ],
+    "form": [
+        "a table", "a short story", "a checklist", "one sentence", "a worked example",
+        "a question back to the user", "a diagram described in words", "a script to run",
+        "a before and after", "a decision between two options", "a list of what not to do",
+        "one number and its context",
+    ],
+    "constraint": IDEA["constraint"],
+    "scale": ["one person", "a small team", "a whole organisation", "a single case",
+              "a thousand cases at once", "a long-running process"],
+    "pressure": ["a deadline", "a budget cut", "a rule that changes", "a sceptical reviewer",
+                 "missing information", "a tool that is slow or limited", "a tired reader",
+                 "a promise already made"],
+}
+
 ANCHOR = [
     "ladder", "bicycle", "glove", "mirror", "bread", "magnet", "compass", "hinge", "fog", "bee",
     "copper", "thread", "lamp", "drum", "sponge", "scissors", "ice", "cactus", "radio", "bridge",
@@ -301,6 +322,8 @@ def clashes(seed):
 
 
 def pools(kind):
+    if kind == "any":
+        return dict(UNIVERSAL)
     if kind == "visual":
         return {"method": None, **VISUAL}
     if kind == "text":
@@ -341,6 +364,10 @@ PEOPLE_AND_OBJECTS = {"visual", "text", "idea", "content"}
 
 
 def roll_once(kind, keep, only=None):
+    if kind == "any":
+        out = {name: pick(name, items) for name, items in UNIVERSAL.items()}
+        out.update(keep)
+        return out
     out = {}
     for name, items in pools(kind).items():
         out[name] = method() if items is None else pick(name, items)
@@ -364,12 +391,19 @@ def roll_once(kind, keep, only=None):
 
 
 def known_values(axis):
-    values = {**VISUAL, **TEXT, **IDEA, **CODE, **BUSINESS, **LEARNING, **CONTENT, **DATA,
-              "setting": SETTING + CODE_SETTING + BUSINESS_SETTING + LEARNING_SETTING,
-              "region": REGION, "anchor": ANCHOR + NO_ANCHOR}
-    values["method"] = [m for items in METHOD_FAMILIES.values() for m in items]
-    values["color"] = VISUAL["color"] + ["the method's own colors"]
-    return values.get(axis, [])
+    sources = [VISUAL, TEXT, IDEA, CODE, BUSINESS, LEARNING, CONTENT, DATA, UNIVERSAL]
+    values = [v for source in sources if axis in source for v in source[axis]]
+    if axis == "setting":
+        values += SETTING + CODE_SETTING + BUSINESS_SETTING + LEARNING_SETTING
+    elif axis == "region":
+        values += REGION
+    elif axis == "anchor":
+        values += ANCHOR + NO_ANCHOR
+    elif axis == "method":
+        values += [m for items in METHOD_FAMILIES.values() for m in items]
+    elif axis == "color":
+        values += VISUAL["color"] + ["the method's own colors"]
+    return values
 
 
 def canonical(axis, value):
@@ -402,7 +436,7 @@ def main():
     ap.add_argument("--keep", action="append", default=[], help='an axis you keep, for example --keep "method=x-ray image"')
     ap.add_argument("--no-log", action="store_true", help="do not save this seed to the history")
     args = ap.parse_args()
-    kind = "idea" if args.kind == "any" else args.kind
+    kind = args.kind
     load_recent()
     keep = {}
     for item in args.keep:
