@@ -1,0 +1,14 @@
+{
+  "name": "antialgorithm-for-all",
+  "version": "0.1.0",
+  "description": "Steers the model away from its first, most average pick in any task, not only creative work: code, data, research, plans, communication, product, learning, operations and visuals.",
+  "author": {
+    "name": "AsuraXP",
+    "url": "https://github.com/AsuraXP"
+  },
+  "homepage": "https://github.com/AsuraXP/Anti-algorithmForAll",
+  "repository": "https://github.com/AsuraXP/Anti-algorithmForAll",
+  "license": "MIT",
+  "keywords": ["generic", "default", "planning", "code", "data", "research", "writing", "naming", "design", "skill"],
+  "skills": ["./"]
+}
