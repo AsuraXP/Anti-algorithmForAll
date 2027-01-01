@@ -1,0 +1,4 @@
+history.jsonl
+history.jsonl.tmp
+history.jsonl.lock
+__pycache__/

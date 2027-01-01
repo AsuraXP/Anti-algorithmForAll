@@ -1,0 +1,15 @@
+[project]
+name = "antialgorithm-for-all"
+description = "Agent skill that steers the model away from its first, most average pick in any task: code, data, research, plans, communication, product, learning, operations and visual work."
+version = "0.1.0"
+requires-python = ">=3"
+dependencies = [
+    "numpy",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+cairo = ["cairosvg"]
+
+[tool.uv]
+package = false

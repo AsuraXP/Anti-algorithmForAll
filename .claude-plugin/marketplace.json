@@ -1,0 +1,15 @@
+{
+  "name": "antialgorithm-for-all",
+  "owner": {
+    "name": "AsuraXP",
+    "url": "https://github.com/AsuraXP"
+  },
+  "description": "Anti-algorithmForAll skill for Claude Code.",
+  "plugins": [
+    {
+      "name": "antialgorithm-for-all",
+      "source": "./",
+      "description": "Steers the model away from its first, most average pick in any task: code, data, research, plans, communication, product, learning, operations and visuals."
+    }
+  ]
+}
